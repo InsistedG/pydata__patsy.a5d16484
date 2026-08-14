@@ -175,7 +175,7 @@ _atomic = ["NUMBER", "VARIABLE"]
 def _token_maker(type, string):
     def make_token(scanner, token_string):
         if type == "__OP__":
-            actual_type = token_string
+            pass
         else:
             actual_type = type
         return Token(actual_type, Origin(string, *scanner.match.span()), token_string)
