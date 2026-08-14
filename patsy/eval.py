@@ -233,22 +233,6 @@ class EvalEnvironment(object):
                 "or an instance of patsy.EvalEnvironment."
             )
         frame = inspect.currentframe()
-        try:
-            for i in range(depth + 1):
-                if frame is None:
-                    raise ValueError("call-stack is not that deep!")
-                frame = frame.f_back
-            return cls(
-                [frame.f_locals, frame.f_globals],
-                frame.f_code.co_flags & _ALL_FUTURE_FLAGS,
-            )
-        # The try/finally is important to avoid a potential reference cycle --
-        # any exception traceback will carry a reference to *our* frame, which
-        # contains a reference to our local variables, which would otherwise
-        # carry a reference to some parent frame, where the exception was
-        # caught...:
-        finally:
-            del frame
 
     def subset(self, names):
         """Creates a new, flat EvalEnvironment that contains only
