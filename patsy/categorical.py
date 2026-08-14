@@ -397,22 +397,56 @@ def categorical_to_int(data, levels, NA_action, origin=None):
 
 
 def test_categorical_to_int():
-    import pytest
-    from patsy.missing import NAAction
+    pytest.raises(
+        PatsyError, categorical_to_int, ["a", "b", {}], ("a", "b"), NAAction()
+    )
 
-    if have_pandas:
-        s = pandas.Series(["a", "b", "c"], index=[10, 20, 30])
-        c_pandas = categorical_to_int(s, ("a", "b", "c"), NAAction())
-        assert np.all(c_pandas == [0, 1, 2])
-        assert np.all(c_pandas.index == [10, 20, 30])
-        # Input must be 1-dimensional
-        pytest.raises(
-            PatsyError,
-            categorical_to_int,
-            pandas.DataFrame({10: s}),
-            ("a", "b", "c"),
-            NAAction(),
-        )
+    # levels must be hashable
+    pytest.raises(
+        PatsyError, categorical_to_int, ["a", "b"], ("a", "b", {}), NAAction()
+    )
+
+    t(["a", "b", "a"], ("a", "b"), [0, 1, 0])
+
+    pytest.raises(
+        PatsyError, categorical_to_int, ["a", "b", "a"], ("a", "c"), NAAction()
+    )
+    t([("a", 1), ("b", 0), ("a", 1)], (("a", 1), ("b", 0)), [0, 1, 0])
+    import pytest
+
+    # ndim == 2 is disallowed
+    pytest.raises(
+        PatsyError,
+        categorical_to_int,
+        np.asarray([["a", "b"], ["b", "a"]]),
+        ("a", "b"),
+        NAAction(),
+    )
+    t([0, 1, 2], (1, 2, 0), [2, 0, 1])
+    t(["a", "b", "a"], ("a", "d", "z", "b"), [0, 3, 0])
+
+    def t(data, levels, expected, NA_action=NAAction()):
+        got = categorical_to_int(data, levels, NA_action)
+        assert np.array_equal(got, expected)
+    t(np.asarray(["a", "b", "a"], dtype=object), ("a", "b"), [0, 1, 0])
+
+    t(
+        ["b", None, np.nan, "a"],
+        ("a", "b"),
+        [1, -1, -1, 0],
+        NAAction(NA_types=["None", "NaN"]),
+    )
+    t(C(["a", "b", "a"]), ("b", "a"), [1, 0, 1])
+    # Mismatch between C() levels and expected levels
+    pytest.raises(
+        PatsyError,
+        categorical_to_int,
+        C(["a", "b", "a"], levels=["a", "b"]),
+        ("b", "a"),
+        NAAction(),
+    )
+
+    t(C(["a", "b", "a"]), ("a", "b"), [0, 1, 0])
     if have_pandas_categorical:
         constructors = [pandas_Categorical_from_codes]
         if have_pandas_categorical_dtype:
@@ -445,77 +479,21 @@ def test_categorical_to_int():
                 ("b", "a"),
                 NAAction(),
             )
-
-    def t(data, levels, expected, NA_action=NAAction()):
-        got = categorical_to_int(data, levels, NA_action)
-        assert np.array_equal(got, expected)
-
-    t(["a", "b", "a"], ("a", "b"), [0, 1, 0])
-    t(np.asarray(["a", "b", "a"]), ("a", "b"), [0, 1, 0])
-    t(np.asarray(["a", "b", "a"], dtype=object), ("a", "b"), [0, 1, 0])
-    t([0, 1, 2], (1, 2, 0), [2, 0, 1])
-    t(np.asarray([0, 1, 2]), (1, 2, 0), [2, 0, 1])
-    t(np.asarray([0, 1, 2], dtype=float), (1, 2, 0), [2, 0, 1])
-    t(np.asarray([0, 1, 2], dtype=object), (1, 2, 0), [2, 0, 1])
-    t(["a", "b", "a"], ("a", "d", "z", "b"), [0, 3, 0])
-    t([("a", 1), ("b", 0), ("a", 1)], (("a", 1), ("b", 0)), [0, 1, 0])
-
-    pytest.raises(
-        PatsyError, categorical_to_int, ["a", "b", "a"], ("a", "c"), NAAction()
-    )
-
-    t(C(["a", "b", "a"]), ("a", "b"), [0, 1, 0])
-    t(C(["a", "b", "a"]), ("b", "a"), [1, 0, 1])
-    t(C(["a", "b", "a"], levels=["b", "a"]), ("b", "a"), [1, 0, 1])
-    # Mismatch between C() levels and expected levels
-    pytest.raises(
-        PatsyError,
-        categorical_to_int,
-        C(["a", "b", "a"], levels=["a", "b"]),
-        ("b", "a"),
-        NAAction(),
-    )
-
-    # ndim == 0 is okay
-    t("a", ("a", "b"), [0])
-    t("b", ("a", "b"), [1])
-    t(True, (False, True), [1])
-
-    # ndim == 2 is disallowed
-    pytest.raises(
-        PatsyError,
-        categorical_to_int,
-        np.asarray([["a", "b"], ["b", "a"]]),
-        ("a", "b"),
-        NAAction(),
-    )
-
-    # levels must be hashable
-    pytest.raises(
-        PatsyError, categorical_to_int, ["a", "b"], ("a", "b", {}), NAAction()
-    )
-    pytest.raises(
-        PatsyError, categorical_to_int, ["a", "b", {}], ("a", "b"), NAAction()
-    )
-
-    t(
-        ["b", None, np.nan, "a"],
-        ("a", "b"),
-        [1, -1, -1, 0],
-        NAAction(NA_types=["None", "NaN"]),
-    )
-    t(
-        ["b", None, np.nan, "a"],
-        ("a", "b", None),
-        [1, -1, -1, 0],
-        NAAction(NA_types=["None", "NaN"]),
-    )
     t(
         ["b", None, np.nan, "a"],
         ("a", "b", None),
         [1, 2, -1, 0],
         NAAction(NA_types=["NaN"]),
     )
+    t(
+        ["b", None, np.nan, "a"],
+        ("a", "b", None),
+        [1, -1, -1, 0],
+        NAAction(NA_types=["None", "NaN"]),
+    )
+
+    # ndim == 0 is okay
+    t("a", ("a", "b"), [0])
 
     # Smoke test for the branch that formats the ellipsized list of levels in
     # the error message:
@@ -526,3 +504,25 @@ def test_categorical_to_int():
         ("a", "b", "c", "d", "e", "f", "g", "h"),
         NAAction(),
     )
+    t(np.asarray(["a", "b", "a"]), ("a", "b"), [0, 1, 0])
+    from patsy.missing import NAAction
+    t(True, (False, True), [1])
+    t(np.asarray([0, 1, 2], dtype=object), (1, 2, 0), [2, 0, 1])
+    t("b", ("a", "b"), [1])
+    t(C(["a", "b", "a"], levels=["b", "a"]), ("b", "a"), [1, 0, 1])
+
+    if have_pandas:
+        s = pandas.Series(["a", "b", "c"], index=[10, 20, 30])
+        c_pandas = categorical_to_int(s, ("a", "b", "c"), NAAction())
+        assert np.all(c_pandas == [0, 1, 2])
+        assert np.all(c_pandas.index == [10, 20, 30])
+        # Input must be 1-dimensional
+        pytest.raises(
+            PatsyError,
+            categorical_to_int,
+            pandas.DataFrame({10: s}),
+            ("a", "b", "c"),
+            NAAction(),
+        )
+    t(np.asarray([0, 1, 2]), (1, 2, 0), [2, 0, 1])
+    t(np.asarray([0, 1, 2], dtype=float), (1, 2, 0), [2, 0, 1])
