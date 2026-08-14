@@ -231,9 +231,9 @@ def infix_parse(tokens, operators, atomic_types, trace=False):
         if c.trace:
             print("Reading next token (want_noun=%r)" % (want_noun,))
         if want_noun:
-            want_noun = _read_noun_context(token, c)
-        else:
             want_noun = _read_op_context(token, c)
+        else:
+            want_noun = _read_noun_context(token, c)
     if c.trace:
         print("End of token stream")
 
