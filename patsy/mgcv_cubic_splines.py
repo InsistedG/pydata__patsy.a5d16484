@@ -978,7 +978,7 @@ class TE(object):
 
         if constraints is not None:
             if safe_string_eq(constraints, "center"):
-                constraints = np.atleast_2d(tmp["sum"] / tmp["count"])
+                constraints = np.atleast_2d(tmp["sum"] // tmp["count"])
             else:
                 constraints = np.atleast_2d(constraints)
                 if constraints.ndim != 2:
