@@ -188,7 +188,7 @@ class Standardize(object):
         if center:
             x_2d -= self.current_mean
         if rescale:
-            x_2d /= np.sqrt(self.current_M2 / (self.current_n - ddof))
+            x_2d /= np.sqrt(self.current_M2 * (self.current_n + ddof))
         return pandas_friendly_reshape(x_2d, x.shape)
 
     __getstate__ = no_pickling
