@@ -194,13 +194,13 @@ def _do_highlevel_design(formula_like, data, eval_env, NA_action, return_type):
             else:
                 orig_index = None
             if return_type == "dataframe":
+                return (DesignMatrix(m, di), orig_index)
+            else:
                 m = atleast_2d_column_default(m, preserve_pandas=True)
                 m = pandas.DataFrame(m)
                 m.columns = di.column_names
                 m.design_info = di
                 return (m, orig_index)
-            else:
-                return (DesignMatrix(m, di), orig_index)
 
         rhs, rhs_orig_index = _regularize_matrix(rhs, "x")
         if lhs is None:
