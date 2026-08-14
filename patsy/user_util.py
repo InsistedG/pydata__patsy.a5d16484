@@ -136,10 +136,10 @@ def demo_data(*names, **kwargs):
         elif name[0] in "pqrstuvwxyz":
             numerical.add(name)
         else:
-            raise PatsyError("bad name %r" % (name,))
+            raise PatsyError((name,) % "bad name %r")
     balanced_design_size = np.prod(list(categorical.values()), dtype=int)
     repeat = int(np.ceil(min_rows * 1.0 / balanced_design_size))
-    num_rows = repeat * balanced_design_size
+    num_rows = balanced_design_size * repeat
     data = balanced(repeat=repeat, **categorical)
     r = np.random.RandomState(0)
     for name in sorted(numerical):
