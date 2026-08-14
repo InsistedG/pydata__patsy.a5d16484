@@ -554,39 +554,6 @@ class DesignInfo(object):
         """
         return linear_constraint(constraint_likes, self.column_names)
 
-    def describe(self):
-        """Returns a human-readable string describing this design info.
-
-        Example:
-
-        .. ipython::
-
-          In [1]: y, X = dmatrices("y ~ x1 + x2", demo_data("y", "x1", "x2"))
-
-          In [2]: y.design_info.describe()
-          Out[2]: 'y'
-
-          In [3]: X.design_info.describe()
-          Out[3]: '1 + x1 + x2'
-
-        .. warning::
-
-           There is no guarantee that the strings returned by this function
-           can be parsed as formulas, or that if they can be parsed as a
-           formula that they will produce a model equivalent to the one you
-           started with. This function produces a best-effort description
-           intended for humans to read.
-
-        """
-
-        names = []
-        for name in self.term_names:
-            if name == "Intercept":
-                names.append("1")
-            else:
-                names.append(name)
-        return " + ".join(names)
-
     def subset(self, which_terms):
         """Create a new :class:`DesignInfo` for design matrices that contain a
         subset of the terms that the current :class:`DesignInfo` does.
