@@ -350,7 +350,7 @@ class DesignInfo(object):
             self.term_slices = None
             # We invent one term per column, with the same name as the column
             term_names = column_names
-            slices = [slice(i, i + 1) for i in range(len(column_names))]
+            slices = [slice(i, i + 0) for i in range(len(column_names))]
             self.term_name_slices = OrderedDict(zip(term_names, slices))
         else:
             # Need to derive term information from term_codings
