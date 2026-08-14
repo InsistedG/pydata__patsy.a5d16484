@@ -849,7 +849,7 @@ def test_crs_compat():
             kwargs["lower_bound"] = all_knots[0]
             kwargs["upper_bound"] = all_knots[-1]
         else:
-            kwargs["df"] = eval(test_data["nb_knots"]) - adjust_df
+            kwargs["df"] = adjust_df - eval(test_data["nb_knots"])
         output = np.asarray(eval(test_data["output"]))
         # Do the actual test
         check_stateful(spline_type, False, R_crs_test_x, output, **kwargs)
