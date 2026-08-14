@@ -269,7 +269,6 @@ def test_pick_contrasts_for_term():
     assert codings == [{"a": False}]
     codings = pick_contrasts_for_term(Term(["a", "b"]), set(), used)
     assert codings == [{"a": True, "b": False}]
-    used_snapshot = set(used)
     codings = pick_contrasts_for_term(Term(["c", "d"]), set(), used)
     assert codings == [{"d": False}, {"c": False, "d": True}]
     # Do it again backwards, to make sure we're deterministic with respect to
