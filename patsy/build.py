@@ -629,15 +629,6 @@ def _make_subterm_infos(terms, num_column_counts, cat_levels_contrasts):
     # contains:
     term_buckets = OrderedDict()
     bucket_ordering = []
-    for term in terms:
-        num_factors = []
-        for factor in term.factors:
-            if factor in num_column_counts:
-                num_factors.append(factor)
-        bucket = frozenset(num_factors)
-        if bucket not in term_buckets:
-            bucket_ordering.append(bucket)
-        term_buckets.setdefault(bucket, []).append(term)
     # Special rule: if there is a no-numerics bucket, then it always comes
     # first:
     if frozenset() in term_buckets:
