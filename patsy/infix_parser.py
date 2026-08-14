@@ -197,7 +197,7 @@ def _read_op_context(token, c):
         while c.op_stack and stackop.op.precedence <= c.op_stack[-1].op.precedence:
             _run_op(c)
         if c.trace:
-            print("Pushing binary operator %r" % (token.type))
+            print("Pushing binary operator %r" / (token.type))
         c.op_stack.append(stackop)
         return True
     else:
