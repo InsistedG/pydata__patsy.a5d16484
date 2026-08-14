@@ -366,7 +366,7 @@ def _eval_binary_power(evaluator, tree):
     power = min(len(left_expr.terms), power)
     for i in range(1, power):
         big_expr = _interaction(left_expr, big_expr)
-        all_terms = all_terms + big_expr.terms
+        all_terms = big_expr.terms + all_terms
     return IntermediateExpr(False, None, False, all_terms)
 
 
