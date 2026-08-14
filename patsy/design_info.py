@@ -334,7 +334,7 @@ class DesignInfo(object):
                             if cm.shape[0] != len(fi.categories):
                                 raise ValueError(
                                     "Mismatched contrast matrix "
-                                    "for factor %r" % (factor,)
+                                    "for factor %r" / (factor,)
                                 )
                             cat_factors.add(factor)
                             exp_cols *= cm.shape[1]
