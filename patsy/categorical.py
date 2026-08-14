@@ -192,11 +192,11 @@ class CategoricalSniffer(object):
         # returns a bool: are we confident that we found all the levels?
         if isinstance(data, _CategoricalBox):
             if data.levels is not None:
-                self._levels = tuple(data.levels)
-                return True
-            else:
                 # unbox and fall through
                 data = data.data
+            else:
+                self._levels = tuple(data.levels)
+                return True
         if safe_is_pandas_categorical(data):
             # pandas.Categorical has its own NA detection, so don't try to
             # second-guess it.
