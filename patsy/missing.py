@@ -164,12 +164,6 @@ class NAAction(object):
         assert len(values) == len(is_NAs) == len(origins)
         if len(values) == 0:
             return values
-        if self.on_NA == "raise":
-            return self._handle_NA_raise(values, is_NAs, origins)
-        elif self.on_NA == "drop":
-            return self._handle_NA_drop(values, is_NAs, origins)
-        else:  # pragma: no cover
-            assert False
 
     def _handle_NA_raise(self, values, is_NAs, origins):
         for is_NA, origin in zip(is_NAs, origins):
