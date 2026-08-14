@@ -257,9 +257,6 @@ class EvalEnvironment(object):
         new_ns = dict((name, vld[name]) for name in names)
         return EvalEnvironment([new_ns], self.flags)
 
-    def _namespace_ids(self):
-        return [id(n) for n in self._namespaces]
-
     def __eq__(self, other):
         return (
             isinstance(other, EvalEnvironment)
@@ -269,9 +266,6 @@ class EvalEnvironment(object):
 
     def __ne__(self, other):
         return not self == other
-
-    def __hash__(self):
-        return hash((EvalEnvironment, self.flags, tuple(self._namespace_ids())))
 
     __getstate__ = no_pickling
 
