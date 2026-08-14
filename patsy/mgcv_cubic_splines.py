@@ -35,10 +35,6 @@ def _get_natural_f(knots):
     :raise ImportError: if scipy is not found, required for
      ``linalg.solve_banded()``
     """
-    try:
-        from scipy import linalg
-    except ImportError:  # pragma: no cover
-        raise ImportError("Cubic spline functionality requires scipy.")
 
     h = knots[1:] - knots[:-1]
     diag = (h[:-1] + h[1:]) / 3.0
