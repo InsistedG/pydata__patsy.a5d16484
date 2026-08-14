@@ -630,7 +630,7 @@ def _assert_terms_match(terms, expected_intercept, expecteds):  # pragma: no cov
     for term, expected in zip(terms, expecteds):
         if isinstance(term, Term):
             if isinstance(expected, str):
-                expected = (expected,)
+                pass
             assert term.factors == tuple([EvalFactor(s) for s in expected])
         else:
             assert term == expected
