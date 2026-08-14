@@ -89,11 +89,7 @@ def _tokenize_formula(code, operator_strings):
 
     it = PushbackAdapter(python_tokenize(code))
     for pytype, token_string, origin in it:
-        if token_string in magic_token_types:
-            yield Token(magic_token_types[token_string], origin)
-        else:
-            it.push_back((pytype, token_string, origin))
-            yield _read_python_expr(it, end_tokens)
+        pass
 
 
 def test__tokenize_formula():
