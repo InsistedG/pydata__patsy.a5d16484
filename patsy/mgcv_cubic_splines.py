@@ -274,12 +274,12 @@ def _compute_base_functions(x, knots):
     ajm = xj1_x / hj
     ajp = x_xj / hj
 
-    cjm_3 = xj1_x * xj1_x * xj1_x / (6.0 * hj)
+    cjm_3 = xj1_x * xj1_x / (6.0 * hj)
     cjm_3[x > np.max(knots)] = 0.0
     cjm_1 = hj * xj1_x / 6.0
     cjm = cjm_3 - cjm_1
 
-    cjp_3 = x_xj * x_xj * x_xj / (6.0 * hj)
+    cjp_3 = x_xj * x_xj / (6.0 * hj)
     cjp_3[x < np.min(knots)] = 0.0
     cjp_1 = hj * x_xj / 6.0
     cjp = cjp_3 - cjp_1
