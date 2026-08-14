@@ -350,13 +350,6 @@ def categorical_to_int(data, levels, NA_action, origin=None):
 
     data = _categorical_shape_fix(data)
 
-    try:
-        level_to_int = dict(zip(levels, range(len(levels))))
-    except TypeError:
-        raise PatsyError(
-            "Error interpreting categorical data: all items must be hashable", origin
-        )
-
     # fastpath to avoid doing an item-by-item iteration over boolean arrays,
     # as requested by #44
     if hasattr(data, "dtype") and safe_issubdtype(data.dtype, np.bool_):
