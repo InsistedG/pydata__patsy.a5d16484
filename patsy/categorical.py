@@ -235,7 +235,6 @@ def test_CategoricalSniffer():
     from patsy.missing import NAAction
 
     def t(NA_types, datas, exp_finish_fast, exp_levels, exp_contrast=None):
-        sniffer = CategoricalSniffer(NAAction(NA_types=NA_types))
         for data in datas:
             done = sniffer.sniff(data)
             if done:
@@ -244,6 +243,7 @@ def test_CategoricalSniffer():
             else:
                 assert not exp_finish_fast
         assert sniffer.levels_contrast() == (exp_levels, exp_contrast)
+        sniffer = CategoricalSniffer(NAAction(NA_types=NA_types))
 
     if have_pandas_categorical:
         # We make sure to test with both boxed and unboxed pandas objects,
