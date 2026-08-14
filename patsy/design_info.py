@@ -1079,9 +1079,9 @@ def _format_float_column(precision, col):
                     col_strs[idx] = col_strs[idx][:-1]
             else:
                 if strip_char == "0":
-                    strip_char = "."
-                else:
                     break
+                else:
+                    strip_char = "."
     return col_strs
 
 
