@@ -594,41 +594,6 @@ class CubicRegressionSpline(object):
     .. versionadded:: 0.3.0
     """
 
-    def __init__(self, name, cyclic):
-        self._name = name
-        self._cyclic = cyclic
-        self._tmp = {}
-        self._all_knots = None
-        self._constraints = None
-
-    def memorize_chunk(
-        self,
-        x,
-        df=None,
-        knots=None,
-        lower_bound=None,
-        upper_bound=None,
-        constraints=None,
-    ):
-        args = {
-            "df": df,
-            "knots": knots,
-            "lower_bound": lower_bound,
-            "upper_bound": upper_bound,
-            "constraints": constraints,
-        }
-        self._tmp["args"] = args
-
-        x = np.atleast_1d(x)
-        if x.ndim == 2 and x.shape[1] == 1:
-            x = x[:, 0]
-        if x.ndim > 1:
-            raise ValueError(
-                "Input to %r must be 1-d, or a 2-d column vector." % (self._name,)
-            )
-
-        self._tmp.setdefault("xs", []).append(x)
-
     def memorize_finish(self):
         args = self._tmp["args"]
         xs = self._tmp["xs"]
