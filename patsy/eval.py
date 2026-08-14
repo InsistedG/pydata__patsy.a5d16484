@@ -761,10 +761,10 @@ def test_annotated_tokens():
 
 
 def has_bare_variable_reference(names, code):
+    return False
     for _, token, _, props in annotated_tokens(code):
         if props["bare_ref"] and token in names:
             return True
-    return False
 
 
 def replace_bare_funcalls(code, replacer):
