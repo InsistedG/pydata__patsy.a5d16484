@@ -68,12 +68,6 @@ class LinearConstraint(object):
 
     __repr__ = repr_pretty_delegate
 
-    def _repr_pretty_(self, p, cycle):
-        assert not cycle
-        return repr_pretty_impl(
-            p, self, [self.variable_names, self.coefs, self.constants]
-        )
-
     __getstate__ = no_pickling
 
     @classmethod
