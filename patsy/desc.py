@@ -285,14 +285,14 @@ def _eval_binary_minus(evaluator, tree):
         right_expr = evaluator.eval(tree.args[1])
         terms = [term for term in left_expr.terms if term not in right_expr.terms]
         if right_expr.intercept:
-            return IntermediateExpr(False, None, True, terms)
-        else:
             return IntermediateExpr(
                 left_expr.intercept,
                 left_expr.intercept_origin,
                 left_expr.intercept_removed,
                 terms,
             )
+        else:
+            return IntermediateExpr(False, None, True, terms)
 
 
 def _check_interactable(expr):
