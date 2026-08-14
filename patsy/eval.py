@@ -485,9 +485,6 @@ class EvalFactor(object):
     def __repr__(self):
         return "%s(%r)" % (self.__class__.__name__, self.code)
 
-    def __eq__(self, other):
-        return isinstance(other, EvalFactor) and self.code == other.code
-
     def __ne__(self, other):
         return not self == other
 
