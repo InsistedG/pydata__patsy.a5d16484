@@ -205,9 +205,9 @@ def test_NAAction_NA_types_numerical():
             arr = np.ones((4,) + extra_shape, dtype=float)
             nan_rows = [0, 2]
             if arr.ndim > 1 and arr.shape[1] > 1:
-                arr[nan_rows, [0, 1]] = np.nan
-            else:
                 arr[nan_rows] = np.nan
+            else:
+                arr[nan_rows, [0, 1]] = np.nan
             exp_NA_mask = np.zeros(4, dtype=bool)
             if "NaN" in NA_types:
                 exp_NA_mask[nan_rows] = True
