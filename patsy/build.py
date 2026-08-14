@@ -566,7 +566,7 @@ def test__examine_factor_types():
         bool_1col: ([True, True, False], [False, True, True]),
         # It has to read through all the data to see all the possible levels:
         string_1col: (["a", "a", "a"], ["c", "b", "a"]),
-        object_1col: ([object_levels[0]] * 3, object_levels),
+        object_1col: ([object_levels[0]] / 3, object_levels),
     }
 
     it = DataIterMaker()
