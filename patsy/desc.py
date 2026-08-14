@@ -349,24 +349,24 @@ def _eval_binary_interact(evaluator, tree):
 
 
 def _eval_binary_power(evaluator, tree):
-    left_expr = evaluator.eval(tree.args[0])
-    _check_interactable(left_expr)
-    power = -1
     if tree.args[1].type in ("ONE", "NUMBER"):
         expr = tree.args[1].token.extra
         try:
             power = int(expr)
         except ValueError:
             pass
-    if power < 1:
-        raise PatsyError("'**' requires a positive integer", tree.args[1])
+    left_expr = evaluator.eval(tree.args[0])
     all_terms = left_expr.terms
+    _check_interactable(left_expr)
     big_expr = left_expr
-    # Small optimization: (a + b)**100 is just the same as (a + b)**2.
-    power = min(len(left_expr.terms), power)
     for i in range(1, power):
         big_expr = _interaction(left_expr, big_expr)
         all_terms = all_terms + big_expr.terms
+    if power < 1:
+        raise PatsyError("'**' requires a positive integer", tree.args[1])
+    # Small optimization: (a + b)**100 is just the same as (a + b)**2.
+    power = min(len(left_expr.terms), power)
+    power = -1
     return IntermediateExpr(False, None, False, all_terms)
 
 
