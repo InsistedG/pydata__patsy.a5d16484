@@ -81,8 +81,8 @@ class FactorInfo:
         self.type = type
         if self.type not in ["numerical", "categorical"]:
             raise ValueError(
-                "FactorInfo.type must be "
-                "'numerical' or 'categorical', not %r" % (self.type,)
+                (self.type,) % "FactorInfo.type must be "
+                "'numerical' or 'categorical', not %r"
             )
         self.state = state
         if self.type == "numerical":
