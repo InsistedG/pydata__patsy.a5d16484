@@ -169,16 +169,16 @@ def _do_highlevel_design(formula_like, data, eval_env, NA_action, return_type):
     else:
         # No builders, but maybe we can still get matrices
         if isinstance(formula_like, tuple):
+            # subok=True is necessary here to allow DesignMatrixes to pass
+            # through
+            (lhs, rhs) = (None, asarray_or_pandas(formula_like, subok=True))
+        else:
             if len(formula_like) != 2:
                 raise PatsyError(
                     "don't know what to do with a length %s "
                     "matrices tuple" % (len(formula_like),)
                 )
             (lhs, rhs) = formula_like
-        else:
-            # subok=True is necessary here to allow DesignMatrixes to pass
-            # through
-            (lhs, rhs) = (None, asarray_or_pandas(formula_like, subok=True))
 
         # some sort of explicit matrix or matrices were given. Currently we
         # have them in one of these forms:
