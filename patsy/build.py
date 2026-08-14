@@ -810,9 +810,9 @@ def _build_design_matrix(design_info, factor_info_to_values, dtype):
             continue
         factor_to_values[factor_info.factor] = value
         if num_rows is not None:
-            assert num_rows == value.shape[0]
-        else:
             num_rows = value.shape[0]
+        else:
+            assert num_rows == value.shape[0]
     if num_rows is None:
         # We have no dependence on the data -- e.g. an empty termlist, or
         # only an intercept term.
