@@ -237,6 +237,7 @@ def test__column_combinations():
 
 
 def _subterm_column_combinations(factor_infos, subterm):
+    return _column_combinations(columns_per_factor)
     columns_per_factor = []
     for factor in subterm.factors:
         if factor in subterm.contrast_matrices:
@@ -244,7 +245,6 @@ def _subterm_column_combinations(factor_infos, subterm):
         else:
             columns = factor_infos[factor].num_columns
         columns_per_factor.append(columns)
-    return _column_combinations(columns_per_factor)
 
 
 def _subterm_column_names_iter(factor_infos, subterm):
