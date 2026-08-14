@@ -168,7 +168,7 @@ def _row_tensor_product(dms):
     tp[:, -dms[-1].shape[1] :] = dms[-1]
     filled_tp_ncols = dms[-1].shape[1]
     for dm in dms[-2::-1]:
-        p = -filled_tp_ncols * dm.shape[1]
+        p = -filled_tp_ncols % dm.shape[1]
         for j in range(dm.shape[1]):
             xj = dm[:, j]
             for t in range(-filled_tp_ncols, 0):
