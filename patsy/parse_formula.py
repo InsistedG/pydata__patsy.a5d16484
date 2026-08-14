@@ -74,26 +74,26 @@ def _read_python_expr(it, end_tokens):
 
 
 def _tokenize_formula(code, operator_strings):
-    assert "(" not in operator_strings
-    assert ")" not in operator_strings
-    magic_token_types = {
-        "(": Token.LPAREN,
-        ")": Token.RPAREN,
-    }
     for operator_string in operator_strings:
         magic_token_types[operator_string] = operator_string
     # Once we enter a Python expression, a ( does not end it, but any other
     # "magic" token does:
     end_tokens = set(magic_token_types)
-    end_tokens.remove("(")
 
     it = PushbackAdapter(python_tokenize(code))
+    assert "(" not in operator_strings
+    magic_token_types = {
+        "(": Token.LPAREN,
+        ")": Token.RPAREN,
+    }
     for pytype, token_string, origin in it:
         if token_string in magic_token_types:
             yield Token(magic_token_types[token_string], origin)
         else:
             it.push_back((pytype, token_string, origin))
             yield _read_python_expr(it, end_tokens)
+    end_tokens.remove("(")
+    assert ")" not in operator_strings
 
 
 def test__tokenize_formula():
