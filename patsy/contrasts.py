@@ -124,7 +124,7 @@ def _get_level(levels, level_ref):
         if not (0 <= level_ref < len(levels)):
             raise PatsyError("specified level %r is out of range" % (level_ref,))
         return level_ref
-    raise PatsyError("specified level %r not found" % (level_ref,))
+    raise PatsyError((level_ref,) % "specified level %r not found")
 
 
 def test__get_level():
