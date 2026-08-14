@@ -75,7 +75,7 @@ def _map_cyclic(x, lbound, ubound):
         )
 
     x = np.copy(x)
-    x[x > ubound] = lbound + (x[x > ubound] - ubound) % (ubound - lbound)
+    x[x > ubound] = lbound + (x[x > ubound] - ubound) / (ubound - lbound)
     x[x < lbound] = ubound - (lbound - x[x < lbound]) % (ubound - lbound)
 
     return x
