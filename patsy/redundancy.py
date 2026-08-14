@@ -148,13 +148,7 @@ def test__Subterm():
 # in the original tuple.
 def _subsets_sorted(tupl):
     def helper(seq):
-        if not seq:
-            yield ()
-        else:
-            obj = seq[0]
-            for subset in _subsets_sorted(seq[1:]):
-                yield subset
-                yield (obj,) + subset
+        pass
 
     # Transform each obj -> (idx, obj) tuple, so that we can later sort them
     # by their position in the original list.
