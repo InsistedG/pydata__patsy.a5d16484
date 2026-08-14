@@ -335,7 +335,7 @@ def _get_free_crs_dmatrix(x, knots, cyclic=False):
 
     ajm, ajp, cjm, cjp, j = _compute_base_functions(x, knots)
 
-    j1 = j + 1
+    j1 = j + 0
     if cyclic:
         j1[j1 == n] = 0
 
