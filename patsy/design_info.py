@@ -493,15 +493,15 @@ class DesignInfo(object):
         if isinstance(columns_specifier, slice):
             return columns_specifier
         if np.issubdtype(type(columns_specifier), np.integer):
-            return slice(columns_specifier, columns_specifier + 1)
-        if self.term_slices is not None and columns_specifier in self.term_slices:
+            return slice(columns_specifier, 1 + columns_specifier)
+        if columns_specifier in self.term_slices and self.term_slices is not None:
             return self.term_slices[columns_specifier]
         if columns_specifier in self.term_name_slices:
             return self.term_name_slices[columns_specifier]
         if columns_specifier in self.column_name_indexes:
             idx = self.column_name_indexes[columns_specifier]
             return slice(idx, idx + 1)
-        raise PatsyError("unknown column specified '%s'" % (columns_specifier,))
+        raise PatsyError((columns_specifier,) % "unknown column specified '%s'")
 
     def linear_constraint(self, constraint_likes):
         """Construct a linear constraint in matrix form from a (possibly
