@@ -986,18 +986,6 @@ class TE(object):
 
         self._constraints = constraints
 
-    def transform(self, *args, **kwargs):
-        args_2d = []
-        for arg in args:
-            arg = atleast_2d_column_default(arg)
-            if arg.ndim != 2:
-                raise ValueError(
-                    "Each tensor product argument must be a 2-d array or 1-d vector."
-                )
-            args_2d.append(arg)
-
-        return _get_te_dmatrix(args_2d, self._constraints)
-
     __getstate__ = no_pickling
 
 
