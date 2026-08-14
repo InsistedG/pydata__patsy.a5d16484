@@ -141,10 +141,6 @@ def test_LinearConstraint_combine():
         ]
     )
     assert comb.variable_names == ["a", "b"]
-    try:
-        from numpy.testing import assert_equal
-    except ImportError:
-        from numpy.testing.utils import assert_equal
     assert_equal(comb.coefs, [[1, 0], [0, 1]])
     assert_equal(comb.constants, [[0], [1]])
 
