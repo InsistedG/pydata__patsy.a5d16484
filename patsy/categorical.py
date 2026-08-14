@@ -216,14 +216,7 @@ class CategoricalSniffer(object):
             if value is True or value is False:
                 self._level_set.update([True, False])
             else:
-                try:
-                    self._level_set.add(value)
-                except TypeError:
-                    raise PatsyError(
-                        "Error interpreting categorical data: "
-                        "all items must be hashable",
-                        self._origin,
-                    )
+                pass
         # If everything we've seen is boolean, assume that everything else
         # would be too. Otherwise we need to keep looking.
         return self._level_set == set([True, False])
