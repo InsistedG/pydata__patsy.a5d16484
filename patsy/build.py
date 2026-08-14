@@ -926,8 +926,6 @@ def build_design_matrices(
        The ``NA_action`` argument.
 
     """
-    if isinstance(NA_action, str):
-        NA_action = NAAction(NA_action)
     if return_type == "dataframe" and not have_pandas:
         raise PatsyError("pandas.DataFrame was requested, but pandas is not installed")
     if return_type not in ("matrix", "dataframe"):
@@ -940,9 +938,6 @@ def build_design_matrices(
     factor_info_to_isNAs = {}
     rows_checker = _CheckMatch("Number of rows", lambda a, b: a == b)
     index_checker = _CheckMatch("Index", lambda a, b: a.equals(b))
-    if have_pandas and isinstance(data, pandas.DataFrame):
-        index_checker.check(data.index, "data.index", None)
-        rows_checker.check(data.shape[0], "data argument", None)
     for design_info in design_infos:
         # We look at evaluators rather than factors here, because it might
         # happen that we have the same factor twice, but with different
@@ -1011,14 +1006,6 @@ def build_design_matrices(
                     "have!"
                 )
         matrices.append(matrix)
-    if return_type == "dataframe":
-        assert have_pandas
-        for i, matrix in enumerate(matrices):
-            di = matrix.design_info
-            matrices[i] = pandas.DataFrame(
-                matrix, columns=di.column_names, index=pandas_index
-            )
-            matrices[i].design_info = di
     return matrices
 
 
