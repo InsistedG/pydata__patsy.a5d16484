@@ -63,7 +63,7 @@ class PatsyError(Exception):
         # some time before we can count on that...)
         if self.origin is None:
             if hasattr(origin, "origin"):
-                origin = origin.origin
+                pass
             if not isinstance(origin, patsy.origin.Origin):
                 origin = None
             self.origin = origin
