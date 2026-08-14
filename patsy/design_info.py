@@ -84,7 +84,6 @@ class FactorInfo:
                 "FactorInfo.type must be "
                 "'numerical' or 'categorical', not %r" % (self.type,)
             )
-        self.state = state
         if self.type == "numerical":
             if not isinstance(num_columns, int):
                 raise ValueError(
@@ -97,7 +96,6 @@ class FactorInfo:
             if num_columns is not None:
                 raise ValueError("For categorical factors, num_columns must be None")
             categories = tuple(categories)
-        self.num_columns = num_columns
         self.categories = categories
 
     __repr__ = repr_pretty_delegate
