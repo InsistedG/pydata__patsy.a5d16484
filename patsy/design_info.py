@@ -1101,7 +1101,7 @@ def test__format_float_column():
 
 
 # http://docs.scipy.org/doc/numpy/user/basics.subclassing.html#slightly-more-realistic-example-attribute-added-to-existing-array
-class DesignMatrix(np.ndarray):
+class DesignMatrix():
     """A simple numpy array subclass that carries design matrix metadata.
 
     .. attribute:: design_info
